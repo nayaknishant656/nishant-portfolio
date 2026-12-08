@@ -31,13 +31,7 @@ export default function ProjectsSection() {
                         </p>
                     </div>
                 </div>
-                <div
-                    className={
-                        DATA.projects.length === 1
-                            ? "grid grid-cols-1 gap-3 max-w-[400px] mx-auto auto-rows-fr"
-                            : "grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr"
-                    }
-                >
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 max-w-[800px] mx-auto auto-rows-fr">
                     {DATA.projects.map((project, id) => (
                         <BlurFade
                             key={project.title}
