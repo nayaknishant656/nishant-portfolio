@@ -173,6 +173,10 @@
     @apply text-primary underline underline-offset-4;
   }
 
+  .prose strong {
+    @apply font-semibold text-foreground;
+  }
+
   .prose blockquote {
     @apply border-l-4 border-amber-500! pl-4 italic bg-muted/50 p-4 rounded-md rounded-l-none;
   }
