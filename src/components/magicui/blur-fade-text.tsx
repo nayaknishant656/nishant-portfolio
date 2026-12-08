@@ -2,10 +2,10 @@
 
 import { cn } from "@/lib/utils";
 import { motion, Variants } from "motion/react";
-import { useMemo } from "react";
+import { ReactNode, useMemo } from "react";
 
 interface BlurFadeTextProps {
-  text: string;
+  text: ReactNode;
   className?: string;
   variant?: {
     hidden: { y: number };
@@ -32,9 +32,12 @@ const BlurFadeText = ({
     visible: { y: 0, opacity: 1, filter: "blur(0px)" },
   };
   const combinedVariants = variant || defaultVariants;
-  const characters = useMemo(() => Array.from(text), [text]);
+  const characters = useMemo(
+    () => (typeof text === "string" ? Array.from(text) : []),
+    [text]
+  );
 
-  if (animateByCharacter) {
+  if (animateByCharacter && typeof text === "string") {
     return (
       <div className="flex">
         {characters.map((char, i) => {

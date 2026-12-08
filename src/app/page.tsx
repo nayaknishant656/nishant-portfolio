@@ -29,7 +29,23 @@ export default function Page() {
               <BlurFadeText
                 className="text-muted-foreground max-w-[600px] md:text-lg lg:text-xl"
                 delay={BLUR_FADE_DELAY}
-                text={DATA.description}
+                text={
+                  <>
+                    Software Developer &amp; Product Designer focused on{" "}
+                    <strong className="font-semibold text-foreground">
+                      Distributed Systems
+                    </strong>
+                    ,{" "}
+                    <strong className="font-semibold text-foreground">
+                      Scalable APIs
+                    </strong>
+                    , and{" "}
+                    <strong className="font-semibold text-foreground">
+                      Production AI
+                    </strong>
+                    .
+                  </>
+                }
               />
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
@@ -108,7 +124,9 @@ export default function Page() {
                   </div>
                   <div className="flex items-center gap-1 text-xs tabular-nums text-muted-foreground text-right flex-none">
                     <span>
-                      {education.start} - {education.end}
+                      {education.start && education.end
+                        ? `${education.start} - ${education.end}`
+                        : education.end || education.start}
                     </span>
                   </div>
                 </Link>
@@ -140,11 +158,11 @@ export default function Page() {
         </BlurFade>
       </section>
 
-      <section id="hackathons">
+      {/* <section id="hackathons">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
           <HackathonsSection />
         </BlurFade>
-      </section>
+      </section> */}
 
       <section id="contact">
         <BlurFade delay={BLUR_FADE_DELAY * 16}>
