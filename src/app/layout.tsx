@@ -63,7 +63,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans antialiased relative">
+      <body
+      // className={cn(
+      //   "min-h-screen bg-background font-sans antialiased relative",
+      //   geist.variable,
+      //   geistMono.variable
+      // )}
+      >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <TooltipProvider delayDuration={0}>
             <div className="absolute inset-0 top-0 left-0 right-0 h-[100px] overflow-hidden z-0">

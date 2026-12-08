@@ -6,7 +6,6 @@ import { DATA } from "@/data/resume";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
-import GitHubActivitySection from "@/components/section/github-activity-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
 import WorkSection from "@/components/section/work-section";
@@ -153,16 +152,11 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <section id="github-activity">
+      <section id="projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <GitHubActivitySection />
-        </BlurFade>
-      </section>
-      {/* <section id="projects">
-        <BlurFade delay={BLUR_FADE_DELAY * 12}>
           <ProjectsSection />
         </BlurFade>
-      </section> */}
+      </section>
 
       {/* <section id="hackathons">
         <BlurFade delay={BLUR_FADE_DELAY * 13}>
