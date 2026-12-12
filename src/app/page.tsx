@@ -141,14 +141,52 @@ export default function Page() {
             <h2 className="text-xl font-bold">Skills</h2>
           </BlurFade>
           <div className="flex flex-wrap gap-2">
-            {DATA.skills.map((skill, id) => (
-              <BlurFade key={skill.name} delay={BLUR_FADE_DELAY * 10 + id * 0.05}>
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && <skill.icon className="size-4 rounded overflow-hidden object-contain" />}
-                  <span className="text-foreground text-sm font-medium">{skill.name}</span>
+            <div className="flex flex-col gap-6">
+              {Object.entries(DATA.skills).map(([category, skills], categoryId) => (
+                <div key={category}>
+                  <BlurFade delay={BLUR_FADE_DELAY * 10 + categoryId * 0.05}>
+                    <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
+                      {category === "aiMl"
+                        ? "AI / ML"
+                        : category === "devops"
+                          ? "DevOps & Tools"
+                          : category}
+                    </h3>
+                  </BlurFade>
+
+                  <div className="flex flex-wrap gap-2">
+                    {skills.map((skill, id) => (
+                      <BlurFade
+                        key={skill.name}
+                        delay={BLUR_FADE_DELAY * 10 + categoryId * 0.05 + id * 0.03}
+                      >
+                        <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
+                          {/* {skill.icon && (
+                <skill.icon className="size-4 rounded overflow-hidden object-contain" />
+              )} */}
+
+                          <span className="text-foreground text-sm font-medium whitespace-nowrap">
+                            {skill.name}
+                          </span>
+                        </div>
+                      </BlurFade>
+                    ))}
+                  </div>
                 </div>
-              </BlurFade>
-            ))}
+              ))}
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
           </div>
         </div>
       </section>
